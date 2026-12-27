@@ -180,6 +180,8 @@ For a portable app image with no installer, use `createDistributable`:
 
 The standalone folder is written to `composeApp/build/compose/binaries/main/app/Kubikora`. On Windows, zip that folder and run `Kubikora/Kubikora.exe`; on Linux, run `Kubikora/bin/Kubikora`. Compose Desktop builds for the current host OS, so build Windows packages on Windows, macOS packages on macOS and Linux packages on Linux.
 
+See [docs/SIGNING.md](docs/SIGNING.md) for Windows Authenticode signing and macOS Developer ID signing/notarization setup.
+
 ### Kotlin/JS
 
 ```bash

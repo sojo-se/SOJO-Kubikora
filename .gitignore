@@ -22,3 +22,15 @@ xcuserdata/
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Local release artifacts and signing material must never be committed
+composeApp/release/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*

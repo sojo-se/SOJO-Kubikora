@@ -116,6 +116,32 @@ compose.desktop {
             macOS {
                 iconFile.set(project.file("src/commonMain/composeResources/drawable/kubikora.icns"))
                 dockName = "SOJO.se"
+                bundleID = "se.sojo.kubikora"
+
+                // Signing and notarization are opt-in via environment variables so
+                // no certificate names or Apple credentials are stored in the repo.
+                val signingIdentity = providers.environmentVariable("KUBIKORA_MACOS_SIGNING_IDENTITY").orNull
+                signing {
+                    sign.set(!signingIdentity.isNullOrBlank())
+                    if (!signingIdentity.isNullOrBlank()) {
+                        identity.set(signingIdentity)
+                    }
+                }
+
+                val notarizationAppleId = providers.environmentVariable("KUBIKORA_NOTARIZATION_APPLE_ID").orNull
+                val notarizationPassword = providers.environmentVariable("KUBIKORA_NOTARIZATION_PASSWORD").orNull
+                val notarizationTeamId = providers.environmentVariable("KUBIKORA_NOTARIZATION_TEAM_ID").orNull
+                if (
+                    !notarizationAppleId.isNullOrBlank() &&
+                    !notarizationPassword.isNullOrBlank() &&
+                    !notarizationTeamId.isNullOrBlank()
+                ) {
+                    notarization {
+                        appleID.set(notarizationAppleId)
+                        password.set(notarizationPassword)
+                        teamID.set(notarizationTeamId)
+                    }
+                }
             }
 
             windows {
