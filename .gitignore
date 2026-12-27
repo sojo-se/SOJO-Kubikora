@@ -1,0 +1,24 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+**/build/
+local.properties
+.DS_Store
+*.iml
+kotlin-js-store/
+kotlin-js-store-*
+composeApp/.kotlin/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Keep the Xcode project definition and shared schemes
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+
+captures/
+.externalNativeBuild/
+.cxx/

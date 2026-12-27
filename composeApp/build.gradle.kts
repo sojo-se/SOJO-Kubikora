@@ -1,0 +1,136 @@
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+}
+
+kotlin {
+    androidTarget {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
+    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "ComposeApp"
+            isStatic = true
+        }
+    }
+
+    jvm()
+
+    js {
+        browser {
+            commonWebpackConfig {
+                outputFileName = "kubikora.js"
+            }
+        }
+        binaries.executable()
+    }
+
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser {
+            commonWebpackConfig {
+                outputFileName = "kubikora.js"
+            }
+        }
+        binaries.executable()
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.animation)
+            implementation(compose.material3)
+            implementation(compose.ui)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+
+        androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
+        }
+
+        jvmMain.dependencies {
+            implementation(compose.desktop.currentOs)
+        }
+
+        wasmJsMain.dependencies {
+            implementation(libs.kotlinx.browser)
+        }
+    }
+}
+
+android {
+    namespace = "se.sojo.kubikora"
+    compileSdk = libs.versions.app.compileSdk.get().toInt()
+
+    defaultConfig {
+        applicationId = "se.sojo.kubikora"
+        minSdk = libs.versions.app.minSdk.get().toInt()
+        targetSdk = libs.versions.app.targetSdk.get().toInt()
+        versionCode = libs.versions.app.versionCode.get().toInt()
+        versionName = libs.versions.app.versionName.get()
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "se.sojo.kubikora.MainKt"
+
+        nativeDistributions {
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb)
+
+            packageName = "Kubikora"
+            packageVersion = "1.0.0"
+            description = "A ten-level Kotlin Multiplatform falling-block puzzle"
+            vendor = "SOJO.se"
+
+            macOS {
+                iconFile.set(project.file("src/commonMain/composeResources/drawable/kubikora.icns"))
+                dockName = "SOJO.se"
+            }
+
+            windows {
+                iconFile.set(project.file("src/commonMain/composeResources/drawable/kubikora.ico"))
+                shortcut = true
+                dirChooser = true
+                menu = true
+                menuGroup = "SOJO.se"
+            }
+            linux {
+                iconFile.set(project.file("src/commonMain/composeResources/drawable/kubikora.png"))
+                debMaintainer = "SOJO.se"
+                menuGroup = "SOJO.se"
+                shortcut = true
+            }
+        }
+    }
+}
