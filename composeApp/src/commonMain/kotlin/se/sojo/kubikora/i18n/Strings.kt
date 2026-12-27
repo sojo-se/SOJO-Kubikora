@@ -42,7 +42,7 @@ class AppStrings(val language: AppLanguage) {
     // ---------------------------------------------------------------------
     // Menu
     // ---------------------------------------------------------------------
-    val menuBadge: String = t("KOTLIN MULTIPLATFORM", "KOTLIN MULTIPLATTFORM")
+    val menuBadge: String = t("BUILT WITH KOTLIN MULTIPLATFORM", "BYGGD MED KOTLIN MULTIPLATFORM")
     val menuTagline: String = t("TEN LEVELS  •  FIVE SHAPES", "TIO NIVÅER  •  FEM FORMER")
     val menuDescription: String = t(
         "Stack the falling glass gems in five original 3–5 gem constellations, clear full rows and survive all ten hand-tuned difficulty levels, from a gentle first drop to Grandmaster speed.",
