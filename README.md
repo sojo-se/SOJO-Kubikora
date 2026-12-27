@@ -62,11 +62,17 @@ Targets: `androidTarget()`, `iosX64()`, `iosArm64()`, `iosSimulatorArm64()`, `jv
 
 ## Screenshots
 
-Fresh captures of the redesigned Kubikora interface:
+Portrait captures of the redesigned Kubikora interface:
 
 | Menu | Level select | Gameplay |
-| --- | --- | --- |
-| ![Menu](docs/menu.png) | ![Level select](docs/levels.png) | ![Gameplay](docs/game.png) |
+| :---: | :---: | :---: |
+| <img src="docs/menu.png" width="240" alt="Kubikora menu"> | <img src="docs/levels.png" width="240" alt="Kubikora level select"> | <img src="docs/game.png" width="240" alt="Kubikora gameplay"> |
+
+## Quick guide
+
+- **Goal:** clear the target number of lines for your chosen level without letting the stack reach the top of the board.
+- **Controls:** move with A / D or the arrow keys, soft drop with S, rotate with W / X / Z, hard drop with Space, hold with C, and pause with P or Esc.
+- **Detailed guide (Swedish):** [Markdown](docs/USER_GUIDE.md) · [PDF](docs/USER_GUIDE.pdf)
 
 ## Web Demo
 
@@ -227,6 +233,7 @@ composeApp/
   src/jsMain/               # ComposeViewport + index.html
   src/wasmJsMain/           # ComposeViewport + index.html
 iosApp/                     # Xcode project and SwiftUI host
+docs/                       # Portrait screenshots and Swedish quick guide (Markdown + PDF)
 tools/generate_icon.py      # Dependency-free PNG, ICO, ICNS and iconset generator (gem style)
 LICENSE                     # MIT License
 ```
