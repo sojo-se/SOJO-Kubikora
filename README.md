@@ -4,6 +4,8 @@ A complete, neon-arcade falling-block puzzle built with **Kotlin Multiplatform**
 
 The game is called **Kubikora** and is presented as **Kubikora – av SOJO** in Swedish and **Kubikora – by SOJO** in English. The interface follows the system language automatically: Swedish system locales (`sv`, `sv-SE`, `sv-FI`, …) get the Swedish translation, and every other locale falls back to English.
 
+Kubikora is an original puzzle game and is not affiliated with any other game publisher.
+
 ## Design differences
 
 Kubikora is a falling-block puzzle with its own visual identity, piece shapes and rules. This is not legal advice; do a proper trademark and legal review before publishing.
@@ -68,15 +70,9 @@ Fresh captures of the redesigned Kubikora interface:
 
 ## Web Demo
 
-Update these URLs to the new deployment paths after publishing; the previous demo paths used the old game slug.
+**Play in the browser:** <https://sojo-se.github.io/SOJO-Kubikora/>
 
-```bash
-# Kotlin/JS
-https://sojo.se/demo/kubikora/js/
-
-# Kotlin/Wasm
-https://sojo.se/demo/kubikora/wasmjs/
-```
+The web demo is the JavaScript build, published to GitHub Pages by the [Web demo](.github/workflows/pages.yml) workflow. It runs in every browser, including Safari versions without stable WasmGC support. The WasmJS target can still be built locally with `:composeApp:wasmJsBrowserDevelopmentRun`.
 
 ## Features
 
