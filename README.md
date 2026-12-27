@@ -72,7 +72,7 @@ Portrait captures of the redesigned Kubikora interface:
 
 - **Goal:** clear the target number of lines for your chosen level without letting the stack reach the top of the board.
 - **Controls:** move with A / D or the arrow keys, soft drop with S, rotate with W / X / Z, hard drop with Space, hold with C, and pause with P or Esc.
-- **Detailed guide (Swedish):** [Markdown](docs/USER_GUIDE.md) · [PDF](docs/USER_GUIDE.pdf)
+- **Detailed guide:** Swedish – [Markdown](docs/USER_GUIDE.md) · [PDF](docs/USER_GUIDE.pdf); English – [Markdown](docs/USER_GUIDE_EN.md) · [PDF](docs/USER_GUIDE_EN.pdf)
 
 ## Web Demo
 
@@ -166,11 +166,19 @@ xcodebuild -project iosApp/iosApp.xcodeproj \
 ./gradlew :composeApp:run
 ```
 
-A native `.dmg` can be produced with:
+Native installer packages are configured with `TargetFormat.Dmg`, `TargetFormat.Msi`, `TargetFormat.Exe` and `TargetFormat.Deb`; for example, a `.dmg` can be produced with:
 
 ```bash
 ./gradlew :composeApp:packageDmg
 ```
+
+For a portable app image with no installer, use `createDistributable`:
+
+```bash
+./gradlew :composeApp:createDistributable
+```
+
+The standalone folder is written to `composeApp/build/compose/binaries/main/app/Kubikora`. On Windows, zip that folder and run `Kubikora/Kubikora.exe`; on Linux, run `Kubikora/bin/Kubikora`. Compose Desktop builds for the current host OS, so build Windows packages on Windows, macOS packages on macOS and Linux packages on Linux.
 
 ### Kotlin/JS
 
@@ -233,7 +241,7 @@ composeApp/
   src/jsMain/               # ComposeViewport + index.html
   src/wasmJsMain/           # ComposeViewport + index.html
 iosApp/                     # Xcode project and SwiftUI host
-docs/                       # Portrait screenshots and Swedish quick guide (Markdown + PDF)
+docs/                       # Portrait screenshots and Swedish/English quick guides (Markdown + PDF)
 tools/generate_icon.py      # Dependency-free PNG, ICO, ICNS and iconset generator (gem style)
 LICENSE                     # MIT License
 ```
