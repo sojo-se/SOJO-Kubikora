@@ -1,6 +1,7 @@
 name: Web demo
 
-# Builds the JavaScript app and publishes it to GitHub Pages.
+# Builds the JavaScript app and publishes the standalone demo to GitHub Pages.
+# The installable PWA is hosted on sojo.se with Applioteket instead.
 # One-time setup: repository Settings -> Pages -> Source = GitHub Actions.
 #
 # The JavaScript build is served from the site root because it runs in every
@@ -12,6 +13,8 @@ on:
     paths-ignore:
       - "**/*.md"
       - "docs/**"
+      - "pwa/**"
+      - "tools/**"
   workflow_dispatch:
 
 permissions:

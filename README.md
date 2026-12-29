@@ -80,6 +80,18 @@ Portrait captures of the redesigned Kubikora interface:
 
 The web demo is the JavaScript build, published to GitHub Pages by the [Web demo](.github/workflows/pages.yml) workflow. It runs in every browser, including Safari versions without stable WasmGC support. The WasmJS target can still be built locally with `:composeApp:wasmJsBrowserDevelopmentRun`.
 
+The GitHub Pages site is intentionally kept as a standalone demo without a PWA manifest or service worker, so it can later be replaced by a limited demo without affecting the full app.
+
+### PWA on sojo.se
+
+The installable PWA is hosted on sojo.se together with Applioteket at <https://sojo.se/pwa/kubikora/>. Its overlay (manifest, service worker, icons and `.htaccess`) lives in `pwa/` and is kept out of the GitHub Pages demo build. Build the complete PWA distribution from the JavaScript build with:
+
+```bash
+./gradlew :composeApp:pwaDistribution
+```
+
+The task writes the static site to `composeApp/build/dist/pwa/`, generates `precache-manifest.js` for every built file (excluding source maps and hidden files) and stamps the service-worker cache version with a SHA-256 hash of the build. Copy the contents of that folder to `public/pwa/kubikora/` in the SojoCMS repository so it is deployed with the Applioteket store, then register a **Webb/PWA** / **PWA** release with the URL `https://sojo.se/pwa/kubikora/`. Regenerate the PWA icons with `python tools/generate_icon.py` after changing the artwork.
+
 ## Features
 
 - Rules engine tuned for Kubikora: 5-piece bag randomiser using 3–5 gem constellations, custom rotation kicks, hold, soft/hard drop, lock delay, line-clear flash, combos and level scoring.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Kubikora app icons for iOS, desktop and web without external dependencies."""
+"""Generates the Kubikora app icons for iOS, desktop, web and the sojo.se PWA without external dependencies."""
 
 import math
 import pathlib
@@ -11,6 +11,7 @@ SIZE = 1024
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAWABLE_DIR = ROOT / "composeApp" / "src" / "commonMain" / "composeResources" / "drawable"
 ICONSET_DIR = DRAWABLE_DIR / "kubikora.iconset"
+PWA_ICONS_DIR = ROOT / "pwa" / "icons"
 IOS_ICON = (
     ROOT
     / "iosApp"
@@ -252,6 +253,21 @@ def main():
         png_for(size)
     (DRAWABLE_DIR / "kubikora.ico").write_bytes(encode_ico(png_by_size, ico_sizes))
 
+    # PWA icons for the sojo.se-hosted web app. The artwork already sits well
+    # inside the maskable safe zone, so the same opaque master works for both
+    # the regular and maskable 512 px icons.
+    PWA_ICONS_DIR.mkdir(parents=True, exist_ok=True)
+    pwa_pngs = {
+        "icon-192.png": png_for(192),
+        "icon-512.png": png_for(512),
+        "icon-maskable-512.png": png_for(512),
+        "apple-touch-icon.png": png_for(180),
+        "favicon-32.png": png_for(32),
+    }
+    for filename, data in pwa_pngs.items():
+        (PWA_ICONS_DIR / filename).write_bytes(data)
+    (PWA_ICONS_DIR / "favicon.ico").write_bytes(encode_ico(png_by_size, [16, 32, 48]))
+
     # macOS icns with modern PNG chunks.
     icns_chunks = [
         ("icp4", 16),
@@ -279,6 +295,7 @@ def main():
     ):
         print(f"  {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")
     print(f"  {ICONSET_DIR.relative_to(ROOT)}/ ({len(iconset)} PNG files)")
+    print(f"  {PWA_ICONS_DIR.relative_to(ROOT)}/ ({len(pwa_pngs)} PNG files + favicon.ico)")
 
 
 if __name__ == "__main__":

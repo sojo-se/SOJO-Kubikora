@@ -160,3 +160,31 @@ compose.desktop {
         }
     }
 }
+
+val pwaOverlayDir = rootProject.layout.projectDirectory.dir("pwa")
+val pwaDistDir = layout.buildDirectory.dir("dist/pwa")
+
+val preparePwaDistribution by tasks.registering(Sync::class) {
+    group = "distribution"
+    description = "Assembles the Kubikora web build with the PWA overlay for sojo.se."
+    dependsOn("jsBrowserDistribution")
+    from(layout.buildDirectory.dir("dist/js/productionExecutable")) {
+        // The webpack bundle loads the content-hashed Skiko Wasm asset; the
+        // duplicate skiko.wasm copy is only a fallback and would double the
+        // offline cache size.
+        exclude("index.html", "**/*.map", "skiko.wasm")
+    }
+    from(pwaOverlayDir)
+    into(pwaDistDir)
+}
+
+val pwaDistribution by tasks.registering(Exec::class) {
+    group = "distribution"
+    description = "Builds the installable Kubikora PWA for https://sojo.se/pwa/kubikora/."
+    dependsOn(preparePwaDistribution)
+    val scriptFile = rootProject.layout.projectDirectory.file("tools/prepare_pwa.py").asFile
+    val outputDir = layout.buildDirectory.dir("dist/pwa").get().asFile
+    val pythonExecutable = if (System.getProperty("os.name").lowercase().contains("win")) "python" else "python3"
+    workingDir(rootProject.projectDir)
+    commandLine(pythonExecutable, scriptFile.absolutePath, outputDir.absolutePath)
+}
