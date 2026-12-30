@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sv" data-lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubikora – by SOJO | Originellt pusselspel</title>
+  <meta name="description" content="Kubikora är ett originellt pusselspel med fallande glaspärlor, tio nivåer och fem banor. Spela i webbläsaren eller ladda ner för Android, Windows, macOS och Linux.">
+  <meta name="author" content="SOJO">
+  <meta name="theme-color" content="#07050F">
+  <link rel="canonical" href="https://kubikora.se/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kubikora">
+  <meta property="og:url" content="https://kubikora.se/">
+  <meta property="og:title" content="Kubikora – by SOJO">
+  <meta property="og:description" content="Ett originellt pusselspel med fallande glaspärlor, tio nivåer och fem banor – för webb, Android, Windows, macOS och Linux.">
+  <meta property="og:image" content="https://kubikora.se/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kubikora – by SOJO">
+  <meta name="twitter:description" content="Ett originellt pusselspel med fallande glaspärlor, tio nivåer och fem banor.">
+  <meta name="twitter:image" content="https://kubikora.se/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="l-sv">Hoppa till innehållet</span>
+    <span class="l-en">Skip to content</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Kubikora – by SOJO">
+        <img src="assets/icon-192.png" alt="" width="40" height="40">
+        <span class="brand-text">KUBIKORA <small>by SOJO</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudmeny / Main navigation">
+        <a href="#about"><span class="l-sv">Om spelet</span><span class="l-en">About</span></a>
+        <a href="#screenshots"><span class="l-sv">Skärmdumpar</span><span class="l-en">Screenshots</span></a>
+        <a href="#download"><span class="l-sv">Ladda ner</span><span class="l-en">Download</span></a>
+        <a href="#guides"><span class="l-sv">Manualer</span><span class="l-en">Guides</span></a>
+      </nav>
+      <button id="lang-toggle" class="lang-toggle" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="l-sv">Byggd med Kotlin Multiplatform</span>
+            <span class="l-en">Built with Kotlin Multiplatform</span>
+          </p>
+          <h1>
+            <span class="grad-text">KUBIKORA</span>
+            <span class="byline">– by SOJO</span>
+          </h1>
+          <p class="tagline">
+            <span class="l-sv">Tio nivåer · Fem banor · Fem pjäser</span>
+            <span class="l-en">Ten levels · Five arenas · Five pieces</span>
+          </p>
+          <p class="lead l-sv">
+            Stapla fallande glaspärlor i fem egna konstellationer, rensa fulla rader
+            och överlev alla tio handjusterade nivåer – från ett mjukt första släpp
+            till stormästartempo.
+          </p>
+          <p class="lead l-en">
+            Stack falling glass gems in five original constellations, clear full rows
+            and survive all ten hand-tuned levels – from a gentle first drop to
+            Grandmaster speed.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://sojo-se.github.io/SOJO-Kubikora/">
+              <span class="l-sv">Spela i webbläsaren</span>
+              <span class="l-en">Play in your browser</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/sojo-se/SOJO-Kubikora/releases/tag/v1.0.0">
+              <span class="l-sv">Ladda ner 1.0.0</span>
+              <span class="l-en">Download 1.0.0</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/sojo-se/SOJO-Kubikora">
+              <span class="l-sv">Källkod</span>
+              <span class="l-en">Source code</span>
+            </a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>10</strong><span class="l-sv">nivåer</span><span class="l-en">levels</span></li>
+            <li><strong>5</strong><span class="l-sv">banor</span><span class="l-en">arenas</span></li>
+            <li><strong>5</strong><span class="l-sv">pjäser</span><span class="l-en">pieces</span></li>
+            <li><strong>MIT</strong><span class="l-sv">öppen källkod</span><span class="l-en">open source</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone phone-left">
+            <img src="assets/menu.webp" alt="" width="720" height="1280">
+          </div>
+          <div class="phone phone-main">
+            <img src="assets/game.webp" alt="" width="720" height="1280">
+          </div>
+          <div class="phone phone-right">
+            <img src="assets/levels.webp" alt="" width="720" height="1280">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="l-sv">Om spelet</span><span class="l-en">About the game</span></p>
+          <h2>
+            <span class="l-sv">Ett pusselspel med egen form och eget tempo</span>
+            <span class="l-en">A puzzle game with its own shapes and pace</span>
+          </h2>
+          <p class="section-lead l-sv">
+            Kubikora är byggt kring fem egna glaskonstellationer, fem banor och tio
+            nivåer – och körs från samma kodbas på webb, Android och desktop.
+          </p>
+          <p class="section-lead l-en">
+            Kubikora is built around five original glass constellations, five arenas
+            and ten levels – and runs from one shared codebase on web, Android and
+            desktop.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✦</div>
+            <h3><span class="l-sv">Fem glaskonstellationer</span><span class="l-en">Five glass constellations</span></h3>
+            <p class="l-sv">Dash, Wedge, Cross, Cup och Hook – pjäser med 3–5 pärlor och egna silhuetter.</p>
+            <p class="l-en">Dash, Wedge, Cross, Cup and Hook – 3–5 gem pieces with their own silhouettes.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◆</div>
+            <h3><span class="l-sv">Tio handjusterade nivåer</span><span class="l-en">Ten hand-tuned levels</span></h3>
+            <p class="l-sv">Från First Drop till Grandmaster: snabbare fall, kortare lås, mer skräp och högre radmål.</p>
+            <p class="l-en">From First Drop to Grandmaster: faster drops, shorter lock delay, more junk and higher targets.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⬡</div>
+            <h3><span class="l-sv">Fem banor att välja mellan</span><span class="l-en">Five selectable arenas</span></h3>
+            <p class="l-sv">Classic 9×18, Compact 8×16, Wide 12×22, Hexagon och Circle – alla nivåer fungerar på alla banor.</p>
+            <p class="l-en">Classic 9×18, Compact 8×16, Wide 12×22, Hexagon and Circle – every level works on every arena.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3><span class="l-sv">Kombo, poäng och flyt</span><span class="l-en">Combos, scoring and flow</span></h3>
+            <p class="l-sv">SINGLE, DOUBLE, TRIPLE och QUAD multipliceras med nivånumret; combos och släpp ger extra poäng.</p>
+            <p class="l-en">SINGLE, DOUBLE, TRIPLE and QUAD are multiplied by the level number; combos and drops add bonus points.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◉</div>
+            <h3><span class="l-sv">Svenska och engelska</span><span class="l-en">Swedish and English</span></h3>
+            <p class="l-sv">Gränssnittet följer systemets språk automatiskt, både i appen och i webbläsaren.</p>
+            <p class="l-en">The interface follows your system language automatically, in the app and in the browser.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌘</div>
+            <h3><span class="l-sv">Webb, Android och desktop</span><span class="l-en">Web, Android and desktop</span></h3>
+            <p class="l-sv">Kotlin Multiplatform och Compose Multiplatform ger samma spel på alla plattformar.</p>
+            <p class="l-en">Kotlin Multiplatform and Compose Multiplatform bring the same game to every platform.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head center">
+          <p class="kicker"><span class="l-sv">Skärmdumpar</span><span class="l-en">Screenshots</span></p>
+          <h2><span class="l-sv">Kubikora i porträttläge</span><span class="l-en">Kubikora in portrait</span></h2>
+          <p class="section-lead l-sv">Meny, nivåval och spelplan – klicka på en bild för att se den i full storlek.</p>
+          <p class="section-lead l-en">Menu, level select and gameplay – click an image to view it full size.</p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-card">
+            <a href="assets/menu.webp" target="_blank" rel="noopener">
+              <img src="assets/menu.webp" width="720" height="1280" loading="lazy" alt="Kubikora menu screenshot">
+            </a>
+            <figcaption><span class="l-sv">Meny</span><span class="l-en">Menu</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <a href="assets/levels.webp" target="_blank" rel="noopener">
+              <img src="assets/levels.webp" width="720" height="1280" loading="lazy" alt="Kubikora level select screenshot">
+            </a>
+            <figcaption><span class="l-sv">Nivåval</span><span class="l-en">Level select</span></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <a href="assets/game.webp" target="_blank" rel="noopener">
+              <img src="assets/game.webp" width="720" height="1280" loading="lazy" alt="Kubikora gameplay screenshot">
+            </a>
+            <figcaption><span class="l-sv">Spelplan</span><span class="l-en">Gameplay</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="l-sv">Ladda ner</span><span class="l-en">Download</span></p>
+          <h2><span class="l-sv">Hämta Kubikora 1.0.0</span><span class="l-en">Get Kubikora 1.0.0</span></h2>
+          <p class="section-lead l-sv">Spela direkt i webbläsaren eller ladda ner ett paket för din plattform.</p>
+          <p class="section-lead l-en">Play right in your browser or download a package for your platform.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card download-card-web">
+            <div>
+              <span class="platform-tag">Webb / Web</span>
+              <h3><span class="l-sv">Spela i webbläsaren</span><span class="l-en">Play in your browser</span></h3>
+              <p class="l-sv">JavaScript-bygget körs direkt i webbläsaren – inget att installera.</p>
+              <p class="l-en">The JavaScript build runs directly in your browser – nothing to install.</p>
+            </div>
+            <a class="btn btn-primary btn-small" href="https://sojo-se.github.io/SOJO-Kubikora/">
+              <span class="l-sv">Spela nu</span><span class="l-en">Play now</span>
+            </a>
+          </article>
+
+          <article class="download-card">
+            <span class="platform-tag">Android 7.0+</span>
+            <h3>Android</h3>
+            <p><code>Kubikora-1.0.0.apk</code></p>
+            <p class="small l-sv">Signerad release-APK.</p>
+            <p class="small l-en">Signed release APK.</p>
+            <a class="text-link" href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0.apk">
+              <span class="l-sv">Ladda ner APK</span><span class="l-en">Download APK</span> →
+            </a>
+          </article>
+
+          <article class="download-card">
+            <span class="platform-tag">Windows 10/11</span>
+            <h3>Windows</h3>
+            <ul class="asset-links">
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0.msi"><span class="l-sv">Installer (MSI)</span><span class="l-en">Installer (MSI)</span></a></li>
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0-windows-x64.zip"><span class="l-sv">Portabel (ZIP)</span><span class="l-en">Portable (ZIP)</span></a></li>
+            </ul>
+          </article>
+
+          <article class="download-card">
+            <span class="platform-tag">macOS</span>
+            <h3>macOS</h3>
+            <ul class="asset-links">
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0.dmg"><span class="l-sv">Diskavbild (DMG)</span><span class="l-en">Disk image (DMG)</span></a></li>
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0-macos-intel.zip"><span class="l-sv">Portabel, Intel (ZIP)</span><span class="l-en">Portable, Intel (ZIP)</span></a></li>
+            </ul>
+          </article>
+
+          <article class="download-card download-card-linux">
+            <span class="platform-tag">Linux x86_64</span>
+            <h3>Linux</h3>
+            <ul class="asset-links asset-links-3">
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/kubikora_1.0.0_amd64.deb">Debian/Ubuntu (DEB)</a></li>
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/kubikora-1.0.0-1.x86_64.rpm">Fedora/openSUSE (RPM)</a></li>
+              <li><a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/Kubikora-1.0.0-linux-x64.tar.gz"><span class="l-sv">Portabel (tar.gz)</span><span class="l-en">Portable (tar.gz)</span></a></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="download-note">
+          <p class="l-sv">
+            Alla filer och <a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256-checksummor</a>
+            finns på <a href="https://github.com/sojo-se/SOJO-Kubikora/releases/tag/v1.0.0">GitHub Releases</a>.
+            Windows- och macOS-paketen är osignerade respektive notariseras inte – se releaseanteckningarna.
+          </p>
+          <p class="l-en">
+            All files and <a href="https://github.com/sojo-se/SOJO-Kubikora/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256 checksums</a>
+            are available on <a href="https://github.com/sojo-se/SOJO-Kubikora/releases/tag/v1.0.0">GitHub Releases</a>.
+            Windows and macOS packages are unsigned / not notarized – see the release notes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker"><span class="l-sv">Manualer</span><span class="l-en">Guides</span></p>
+          <h2><span class="l-sv">Snabbguider på två sidor</span><span class="l-en">Two-page quick guides</span></h2>
+          <p class="section-lead l-sv">Allt om mål, kontroller, pjäser, banor, nivåer och poäng – på svenska och engelska.</p>
+          <p class="section-lead l-en">Everything about goals, controls, pieces, arenas, levels and scoring – in Swedish and English.</p>
+        </div>
+        <div class="guide-grid">
+          <a class="guide-card" href="manuals/USER_GUIDE.pdf" target="_blank" rel="noopener">
+            <span class="guide-lang">SV</span>
+            <h3>Kubikora – Snabbguide</h3>
+            <p>Svensk PDF · 2 sidor</p>
+            <span class="text-link">Öppna PDF →</span>
+          </a>
+          <a class="guide-card" href="manuals/USER_GUIDE_EN.pdf" target="_blank" rel="noopener">
+            <span class="guide-lang">EN</span>
+            <h3>Kubikora – Quick guide</h3>
+            <p>English PDF · 2 pages</p>
+            <span class="text-link">Open PDF →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="source">
+      <div class="container">
+        <div class="source-card">
+          <div>
+            <p class="kicker"><span class="l-sv">Öppen källkod</span><span class="l-en">Open source</span></p>
+            <h2><span class="l-sv">Byggd med Kotlin Multiplatform</span><span class="l-en">Built with Kotlin Multiplatform</span></h2>
+            <p class="l-sv">
+              Kubikora är ett originellt pusselspel med egen grafik, egna pjäser och egna
+              regler. Källkoden ligger på GitHub under MIT-licensen – utan annonser,
+              spårning eller konton.
+            </p>
+            <p class="l-en">
+              Kubikora is an original puzzle game with its own art, pieces and rules.
+              The source code is on GitHub under the MIT License – with no ads, tracking
+              or accounts.
+            </p>
+          </div>
+          <div class="source-actions">
+            <a class="btn btn-primary" href="https://github.com/sojo-se/SOJO-Kubikora">GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/sojo-se/SOJO-Kubikora/blob/main/LICENSE">MIT License</a>
+            <a class="btn btn-ghost" href="https://github.com/sojo-se/SOJO-Kubikora/issues">
+              <span class="l-sv">Rapportera problem</span><span class="l-en">Report an issue</span>
+            </a>
+          </div>
+        </div>
+        <p class="disclaimer">
+          <span class="l-sv">Kubikora är ett originellt pusselspel och har ingen anknytning till någon annan spelförläggare.</span>
+          <span class="l-en">Kubikora is an original puzzle game and is not affiliated with any other game publisher.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Sören Johansson (SOJO) · MIT</p>
+      <nav class="footer-links" aria-label="Sidfot / Footer">
+        <a href="https://sojo-se.github.io/SOJO-Kubikora/"><span class="l-sv">Webbdemo</span><span class="l-en">Web demo</span></a>
+        <a href="https://github.com/sojo-se/SOJO-Kubikora/releases/tag/v1.0.0"><span class="l-sv">Release</span><span class="l-en">Release</span></a>
+        <a href="https://github.com/sojo-se/SOJO-Kubikora">GitHub</a>
+        <a href="#top"><span class="l-sv">Till toppen</span><span class="l-en">Back to top</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

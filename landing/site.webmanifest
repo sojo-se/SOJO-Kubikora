@@ -1,0 +1,21 @@
+{
+  "name": "Kubikora – by SOJO",
+  "short_name": "Kubikora",
+  "description": "Ett originellt pusselspel med fallande glaspärlor, tio nivåer och fem banor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07050F",
+  "theme_color": "#07050F",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

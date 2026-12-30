@@ -256,6 +256,8 @@ composeApp/
   src/wasmJsMain/           # ComposeViewport + index.html
 iosApp/                     # Xcode project and SwiftUI host
 docs/                       # Portrait screenshots and Swedish/English quick guides (Markdown + PDF)
+landing/                    # Static landing page for kubikora.se (ready for Loopia)
+pwa/                        # Progressive web app hosted on sojo.se
 tools/generate_icon.py      # Dependency-free PNG, ICO, ICNS and iconset generator (gem style)
 LICENSE                     # MIT License
 ```
