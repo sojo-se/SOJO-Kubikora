@@ -34,6 +34,8 @@ standard static files.
 ## Updating content
 
 - Download links point to the GitHub release `v1.0.0`.
+- When changing `styles.css` or `main.js`, bump the `?v=` query string in
+  `index.html` so browsers do not keep serving an old cached file.
 - Replace files in `assets/` if the screenshots or app icon change.
 - Replace `manuals/USER_GUIDE.pdf` and `manuals/USER_GUIDE_EN.pdf` together
   with the guides in `docs/`.
